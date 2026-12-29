@@ -1,0 +1,52 @@
+.fashion-dome-section { overflow:hidden; padding:94px 6.5% 82px; background:#102d24; color:#fff; }
+.fashion-dome-heading { text-align:center; }
+.fashion-dome-heading>p { margin:0; color:#d6b56d; font-size:9px; font-weight:700; letter-spacing:.2em; }
+.fashion-dome-heading h2 { margin:12px 0; font-family:Georgia,'Times New Roman',serif; font-size:clamp(36px,5vw,58px); font-weight:400; }
+.fashion-dome-heading h2 em { color:#d6b56d; }
+.fashion-dome-heading>span { color:rgba(255,255,255,.66); font-size:12px; }
+.fashion-dome-stage { position:relative; height:440px; margin:34px auto 10px; perspective:1200px; }
+.fashion-dome-card { position:absolute; top:50%; left:50%; width:clamp(180px,23vw,280px); height:360px; overflow:hidden; border:1px solid rgba(255,255,255,.34); background:#263c32; padding:0; color:#fff; transform-style:preserve-3d; transition:transform .45s ease,opacity .3s ease; box-shadow:0 24px 70px rgba(0,0,0,.24); }
+.fashion-dome-card img { width:100%; height:100%; object-fit:cover; }
+.fashion-dome-card>span { position:absolute; right:0; bottom:0; left:0; padding:44px 16px 15px; background:linear-gradient(transparent,rgba(10,30,23,.82)); color:#fff; font-size:9px; font-weight:700; letter-spacing:.14em; text-align:left; text-transform:uppercase; }
+.fashion-dome-slot--2 { z-index:1; opacity:.36; transform:translate(-176%,-50%) rotateY(42deg) scale(.72); }
+.fashion-dome-slot--1 { z-index:2; opacity:.72; transform:translate(-119%,-50%) rotateY(27deg) scale(.86); }
+.fashion-dome-slot-0 { z-index:4; opacity:1; transform:translate(-50%,-50%) rotateY(0) scale(1); }
+.fashion-dome-slot-1 { z-index:2; opacity:.72; transform:translate(19%,-50%) rotateY(-27deg) scale(.86); }
+.fashion-dome-slot-2 { z-index:1; opacity:.36; transform:translate(76%,-50%) rotateY(-42deg) scale(.72); }
+.fashion-dome-controls { display:flex; align-items:center; justify-content:center; gap:16px; }
+.fashion-dome-controls>button:not(.fashion-dome-explore) { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.36); border-radius:50%; background:transparent; color:#d6b56d; }
+.fashion-dome-controls>div { min-width:155px; color:rgba(255,255,255,.62); font-size:9px; letter-spacing:.12em; text-align:center; text-transform:uppercase; }
+.fashion-dome-controls>div strong { margin-right:5px; color:#d6b56d; font-size:12px; }
+.fashion-dome-explore { min-height:40px; display:flex; align-items:center; gap:8px; margin-left:12px; border:0; border-bottom:1px solid #d6b56d; background:none; color:#fff; padding:0 0 3px; font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+@media(max-width:700px) {
+  .fashion-dome-section { padding:68px 18px 58px; }
+  .fashion-dome-heading>span { display:block; max-width:290px; margin:0 auto; line-height:1.6; }
+  .fashion-dome-stage { height:330px; margin:25px -18px 6px; }
+  .fashion-dome-card { width:58vw; height:285px; }
+  .fashion-dome-slot--2,.fashion-dome-slot-2 { opacity:0; }
+  .fashion-dome-slot--1 { opacity:.62; transform:translate(-91%,-50%) rotateY(22deg) scale(.82); }
+  .fashion-dome-slot-1 { opacity:.62; transform:translate(-9%,-50%) rotateY(-22deg) scale(.82); }
+  .fashion-dome-controls { flex-wrap:wrap; gap:10px; }
+  .fashion-dome-controls>div { min-width:125px; }
+  .fashion-dome-explore { margin:10px 0 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fashion-dome-card { transition:none; }
+}
+.fashion-dome-instruction { margin:22px 0 -12px; color:rgba(255,255,255,.55); font-size:9px; letter-spacing:.11em; text-align:center; text-transform:uppercase; }
+.fashion-dome-stage { cursor:grab; touch-action:pan-y; user-select:none; }
+.fashion-dome-stage.is-dragging { cursor:grabbing; }
+.fashion-dome-card { border-color:rgba(238,213,157,.6); box-shadow:0 28px 80px rgba(0,0,0,.32); }
+.fashion-dome-slot-0 { box-shadow:0 34px 90px rgba(0,0,0,.4),0 0 0 1px rgba(238,213,157,.35); }
+.fashion-dome-card img { transition:transform .65s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
+.fashion-dome-card:hover img { transform:scale(1.035); }
+.fashion-dome-controls>button:not(.fashion-dome-explore) { cursor:pointer; transition:background .22s ease,color .22s ease,border-color .22s ease; }
+.fashion-dome-controls>button:not(.fashion-dome-explore):hover { border-color:#d6b56d; background:#d6b56d; color:#102d24; }
+.fashion-dome-explore { cursor:pointer; }
+@media(max-width:700px) {
+  .fashion-dome-instruction { max-width:280px; margin:18px auto -8px; line-height:1.6; }
+  .fashion-dome-stage { cursor:grab; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fashion-dome-card img { transition:none; }
+}
